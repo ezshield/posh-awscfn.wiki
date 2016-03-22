@@ -5,10 +5,14 @@ All of the cmdlets have two forms, the *normative* form which conforms with the 
 | Normative | Diminutive | Description
 |-----------|------------|-------------
 | `New-CfnTemplate`  | `Template`  | Starts the definition of a template document.
-| `Add-CfnParameter` | `Parameter` | Adds a Parameter to the parent template document.
-| `Add-CfnMapping`   | `Mapping`   | Adds a Parameter to the parent template document.
-| `Add-CfnCondition` | `Condition` | Adds a Parameter to the parent template document.
-| `Add-CfnResource`  | `Resource`  | Adds a Parameter to the parent template document.
-| `Add-CfnOutput`    | `Output`    | Adds a Parameter to the parent template document.
-
-
+| `Add-CfnParameter` | `Parameter` | Adds a Parameter to the enclosing parent template document.
+| `Add-CfnMapping`   | `Mapping`   | Adds a Mapping to the enclosing parent template document.
+| `Add-CfnCondition` | `Condition` | Adds a Condition to the enclosing parent template document.
+| `Add-CfnResource`  | `Resource`  | Adds a Resource to the enclosing parent template document using the generic resource convention.
+| <nobr>`Add-CfnOutput`</nobr>    | `Output`    | Adds an Output to the enclosing parent template document.
+| <code>Add-Cfn<i>\<prd\></i>-<i>\<res\></i>Resource</code> | <code>Res-<i>\<prd\></i>-<i>\<res\></i></code> | Adds a Resource to the enclosing parent template document using the strongly-typed, resource-specific convention.
+| `Use-CfnPseudoParameter` | `Pseudo` | Reference a CloudFormation *pseudo-parameter*.
+| <code>Use-Cfn<i>\<func\></i>Function</code> | <code>Fn\<func\></code> | Reference an Intrinsic Function.
+| <code>Use-Cfn<i>\<func\></i>Condition</code> | <code>Fn\<func\></code> | Reference an Intrinsic Condition Function.
+| `Set-CfnResourceProperty` | `Property` | Adds a property to the enclosing parent resource.
+| `Set-CfnResourceTag` | `Tag` | Adds a tag entry to the enclosing parent resource.
