@@ -20,7 +20,7 @@ All of the cmdlets have two forms, the *normative* form which conforms with the 
 
 Here is a sample of these cmdlets in action forming a CFN template.
 
-```FOOBAR
+```PowerShell
 ipmo AwsCfn
 
 Template -Descriptioin "Sample CloudFormation Template" {
@@ -47,5 +47,113 @@ Template -Descriptioin "Sample CloudFormation Template" {
       Property MasterUserPassword (Fn-Ref DBPassword)
     }
 
+  Output MasterJDBCConnectionString `
+    -Description "JDBC connection string for the master database" `
+    -Value (Fn-Join "" @(
+      "jdbc:mysql://"
+      (Fn-GetAtt MasterDB "Endpoint.Address")
+      ":"
+      (Fn-GetAtt MasterDB "Endpoint.Port")
+      "/"
+      (Fn-Ref DBName)
+  ))
+
+}
+```
+
+And here is the JSON output it produces:
+
+```JSON
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Sample CloudFormation Template",
+  "Parameters": {
+    "DBName": {
+      "Type": "String",
+      "Description": "The database name",
+      "ConstraintDescription": "must begin with a letter and contain only alphanumeric characters.",
+      "Default": "MyDatabase",
+      "AllowedPattern": "[a-zA-Z][a-zA-Z0-9]*",
+      "MinLength": "1",
+      "MaxLength": "64"
+    },
+    "DBPassword": {
+      "Type": "String",
+      "Description": "The database admin account password",
+      "ConstraintDescription": "must contain only alphanumeric characters.",
+      "NoEcho": "True",
+      "AllowedPattern": "[a-zA-Z0-9]+",
+      "MinLength": "1",
+      "MaxLength": "41"
+    }
+  },
+  "Conditions": {
+    "Is-EC2-VPC": {
+      "Fn::Or": [
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "AWS::Region"
+            },
+            "eu-central-1"
+          ]
+        },
+        {
+          "Fn::Equals": [
+            {
+              "Ref": "AWS::Region"
+            },
+            "cn-north-1"
+          ]
+        }
+      ]
+    }
+  },
+  "Resources": {
+    "MasterDB": {
+      "Type": "AWS::RDS::DBInstance",
+      "DeletionPolicy": "Snapshot",
+      "Properties": {
+        "AllocatedStorage": "5",
+        "DBInstanceClass": "db.m1.large",
+        "DBName": "MyDB",
+        "Engine": "MySQL",
+        "MasterUsername": "dbuser",
+        "MasterUserPassword": {
+          "Ref": "DBPassword"
+        }
+      }
+    }
+  },
+  "Outputs": {
+    "MasterJDBCConnectionString": {
+      "Value": {
+        "Fn::Join": [
+          "",
+          [
+            "jdbc:mysql://",
+            {
+              "Fn::GetAtt": [
+                "MasterDB",
+                "Endpoint.Address"
+              ]
+            },
+            ":",
+            {
+              "Fn::GetAtt": [
+                "MasterDB",
+                "Endpoint.Port"
+              ]
+            },
+            "/",
+            {
+              "Ref": "DBName"
+            }
+          ]
+        ]
+      },
+      "Description": "JDBC connection string for the master database"
+    }
+  }
 }
 ```
