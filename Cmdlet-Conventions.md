@@ -21,9 +21,31 @@ All of the cmdlets have two forms, the *normative* form which conforms with the 
 Here is a sample of these cmdlets in action forming a CFN template.
 
 ```FOOBAR
-ipmo posh-awscfn
+ipmo AwsCfn
 
-Template {
+Template -Descriptioin "Sample CloudFormation Template" {
+
+  Parameter DBName String -Default "MyDatabase" `
+    -MinLength 1 -MaxLength 64 -AllowedPattern "[a-zA-Z][a-zA-Z0-9]*" `
+    -Description "The database name" `
+    -ConstraintDescription "must begin with a letter and contain only alphanumeric characters."
+
+  Parameter DBPassword String -NoEcho `
+    -MinLength 1 -MaxLength 41 -AllowedPattern "[a-zA-Z0-9]+" `
+    -Description "The database admin account password" `
+    -ConstraintDescription "must contain only alphanumeric characters."
+
+  Condition "Is-EC2-VPC" (Fn-Or @(
+    (Fn-Equals (Pseudo Region) "eu-central-1")
+    (Fn-Equals (Pseudo Region) "cn-north-1")
+  ))
+
+  ## Strongly-typed Resource definition
+  Res-RDS-DBInstance MasterDB -DeletionPolicy Snapshot `
+    -Engine MySQL -DBName MyDB -AllocatedStorage 5 `
+    -DBInstanceClass db.m1.large -MasterUsername dbuser {
+      Property MasterUserPassword (Fn-Ref DBPassword)
+    }
 
 }
 ```
