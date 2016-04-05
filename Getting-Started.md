@@ -104,4 +104,10 @@ The Typed Resource directives give you more guidance when specifying properties 
 
 | [![IntelliSense example](images/IntelliSense.PNG)](images/IntelliSense-full.PNG) |
 |---|
-| IntelliSense example |
+| IntelliSense - Names and types of parameters |
+
+Additionally, for any parameters that take arguments but are restricted to a fixed set of values, you can see the complete list and even search within by typing a few characters of the value that you may want: 
+
+| [![IntelliSense example](images/IntelliSense2.PNG)](images/IntelliSense2-full.PNG) |
+|---|
+| IntelliSense - Parameter restricted set of argument values |
