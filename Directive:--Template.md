@@ -1,4 +1,4 @@
-# Template *(New-CfnTemplate)*
+# **Template** *(New-CfnTemplate)*
 
 ## SYNOPSIS
 A template describes your AWS infrastructure.
