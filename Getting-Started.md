@@ -41,7 +41,7 @@ For example, the following simple template only describes a single resource, an 
 ipmo AwsCfn
 
 Template -Description "My first CFN template" -JSON {
-    Resource "iamUser" AWS::IAM_:User
+    Resource "iamUser" AWS::IAM::User
 }
 ```
 
@@ -66,9 +66,36 @@ The Template Script file `Sample1.ps1`:
 1. The `Template` directive is given with two (2) parameters:
   * `-Description` - you can provide an optional description for the template that will be persisted with the Stack.
   * `-JSON` - by default when you define a Template it returns a structured object with lots of details including the template body.  By giving it the `JSON` flag it will convert this structured object into a JSON representation of the CFN template.
-  * There are other optional parameters you can pass to a Template directive, including:
-    * `-Version` - by default the template version string `2010-09-09` is emitted but can override this
-    * `-Metadata` - you can provide an optional dictionary object to attach arbitrary meta data to the stack, including nested arrays and dictionaries.
-    * `-Compress` - augments the `-JSON` output flag to compress the resulting JSON output, stripping out insignificant whitespace
+  * There are other optional parameters you can pass to a [Template directive](../Template-Directive):
+1. The `Resource` directive is used to add a resource definition to the template:
+  * The first parameter `"iamUser"` is a logical name given to the resource that should be unique within the template.
+  * The second parameter is one of the predefined [resource types](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) supported by CloudFormation.
+
+The form of the Resource definition given above is known as the *Generic Resource* directive, and it allows you to define any supported resource, but it requires you to know the details of the resource properties and specify them in a free-form fashion.
+
+An alternative approach is to use the *Typed Resource* directives -- there is one directive corresponding to each supported resource type, and they take the form of:
+
+    `Res`-*`ProductName`*-*`ResourceName`*
+
+For example, the equivalent Type Resource for the template above would be:
+
+    `Res-IAM-User`
+
+So, the following adjusted template is equivalent to the template above.
+```powershell
+## Template "Sample1.ps1"
+ipmo AwsCfn
 
 Template -Description "My first CFN template" -JSON {
+    Res-IAM-User "iamUser"
+}
+```
+
+In fact if you saved this updated version, and ran the following to update the existing CFN Stack, you would get an **error**:
+```powershell
+Update-CFNStack -StackName Sample1 -TemplateBody (.\Sample1.ps1) -Capability CAPABILITY_IAM
+```
+
+If you ran this Stack update after successfully creating it with the earlier template, you would get the error ***No updates are to be performed.*** because CloudFormation is smart enough to know when the template JSON is identical to what is already used to define an existing Stack and doesn't try to modify it.
+
+
