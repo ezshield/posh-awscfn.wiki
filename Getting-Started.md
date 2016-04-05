@@ -73,13 +73,13 @@ The Template Script file `Sample1.ps1`:
 
 The form of the Resource definition given above is known as the *Generic Resource* directive, and it allows you to define any supported resource, but it requires you to know the details of the resource properties and specify them in a free-form fashion.
 
-An alternative approach is to use the *Typed Resource* directives -- there is one directive corresponding to each supported resource type, and they take the form of:
-
-    `Res`-*`ProductName`*-*`ResourceName`*
+An alternative approach is to use the *Typed Resource* directives -- there is one directive corresponding to each supported resource type, and they take the form of:  `Res`-*`ProductName`*-*`ResourceName`*
 
 For example, the equivalent Type Resource for the template above would be:
 
-    `Res-IAM-User`
+```powershell
+Res-IAM-User
+```
 
 So, the following adjusted template is equivalent to the template above.
 ```powershell
