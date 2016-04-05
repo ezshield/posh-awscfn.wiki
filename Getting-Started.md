@@ -58,6 +58,8 @@ New-CFNStack -StackName "Sample1" -TemplateBody (.\Sample1.ps1) -Capability CAPA
 
 Shortly after running this cmdlet, you should be able to see in the AWS console for CloudFormation that the Stack was successfully created, and in the console for IAM that a user was created associated with this Stack.
 
+## Template Elements
+
 Let's dissect the details here...
 
 The Template Script file `Sample1.ps1`:
@@ -97,5 +99,8 @@ Update-CFNStack -StackName Sample1 -TemplateBody (.\Sample1.ps1) -Capability CAP
 ```
 
 If you ran this Stack update after successfully creating it with the earlier template, you would get the error ***No updates are to be performed.*** because CloudFormation is smart enough to know when the template JSON is identical to what is already used to define an existing Stack and doesn't try to modify it.
+
+The Typed Resource directives give you more guidance when specifying properties for resources thanks to the built-in IntelliSense of the ISE editor.  For example, by typing a `-` after a directive you trigger the drop-down for showing you the possible parameters that may be specified, and with type details for each one:
+
 
 
