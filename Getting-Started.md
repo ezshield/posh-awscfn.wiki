@@ -10,7 +10,7 @@ Install-Module -Name AWSPowerShell
 Install-Module -Name AwsCfn
 ```
 
-## Write a Template Script
+## Writing a Template Script
 
 To take full advantage of the power that you gain by using AwsCfn, you should author your templates in the [PowerShell ISE](https://technet.microsoft.com/en-us/library/dd315244.aspx) (Integrated Scripting Environment), or a similar PS editor that provides IntelliSense and other editing assistive features. 
 
@@ -50,3 +50,24 @@ To create a new CFN stack based on this template, from the same directory where 
 New-CFNStack -StackName "Sample1" -TemplateBody (.\Sample1.ps1) -Capability CAPABILITY_IAM
 ```
 
+> NOTE:  If you try to run the PS cmdlet to create the new CFN Stack, you may get the errors ***No credentials specified or obtained from persisted/shell defaults*** and/or ***No region specified or obtained from persisted/shell defaults.***.
+>
+> Whenever you invoke any of the cmdlets in the AWS PowerShell module that interact with the AWS environment, you need to make sure the cmdlets have enough context to be able to resolve your credentials and the target AWS Region.  There are numerous ways that you can specify these two attributes, so please reference the details for [credentials](http://docs.aws.amazon.com/powershell/latest/userguide/specifying-your-aws-credentials.html) and [Regions](http://docs.aws.amazon.com/powershell/latest/userguide/pstools-installing-specifying-region.html).
+>
+> In the examples on this Wiki, we assume that credentials and Region details are resolved in any AWS cmdlet invocation.
+
+Shortly after running this cmdlet, you should be able to see in the AWS console for CloudFormation that the Stack was successfully created, and in the console for IAM that a user was created associated with this Stack.
+
+Let's dissect the details here...
+
+The Template Script file `Sample1.ps1`:
+# The script imports the AwsCfn module with `ipmo AwsCfn` -- the cmdlet **ipmo** is just an alias for `Import-Module`, the same cmdlet we ran above to load the module definitions and cmdlets into our session.  This is needed for the template to resolve module references.
+# The `Template` directive is given with two (2) parameters:
+  ** `-Description` - you can provide an optional description for the template that will be persisted with the Stack.
+  ** `-JSON` - by default when you define a Template it returns a structured object with lots of details including the template body.  By giving it the `JSON` flag it will convert this structured object into a JSON representation of the CFN template.
+  ** There are other optional parameters you can pass to a Template directive, including:
+    *** `-Version` - by default the template version string `2010-09-09` is emitted but can override this
+    *** `-Metadata` - you can provide an optional dictionary object to attach arbitrary meta data to the stack, including nested arrays and dictionaries.
+    *** `-Compress` - augments the `-JSON` output flag to compress the resulting JSON output, stripping out insignificant whitespace
+
+Template -Description "My first CFN template" -JSON {
