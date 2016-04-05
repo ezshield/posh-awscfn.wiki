@@ -34,5 +34,19 @@ Within the template block, you can specify any of the template section directive
 * `Resource`
 * `Output`
 
-For example
+For example, the following simple template only describes a single resource, an IAM User:
+
+```powershell
+## Template "Sample1.ps1"
+ipmo AwsCfn
+
+Template -Description "My first CFN template" -JSON {
+    Resource "iamUser" AWS::IAM_:User
+}
+```
+
+To create a new CFN stack based on this template, from the same directory where this template is saved in a file named `Sample1.ps1`, you would execute:
+```powershell
+New-CFNStack -StackName "Sample1" -TemplateBody (.\Sample1.ps1) -Capability CAPABILITY_IAM
+```
 
