@@ -18,6 +18,8 @@ All of the cmdlets have two forms, the *normative* form which conforms with the 
 | `Set-CfnResourceTag` | `Tag` | Adds a tag entry to the enclosing parent resource.
 
 
+## Sample Usage
+
 Here is a sample of these cmdlets in action forming a CFN template.
 
 ```powershell
