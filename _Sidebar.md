@@ -1,16 +1,12 @@
-[](Home)
-
-[home](home)
-
-[](Getting-Started)
+[Getting Started](Getting-Started)
 --
-[Cmdlet-Conventions]
+[Cmdlet-Conventions](Cmdlet-Conventions)
 --
-* [Directive_Template]
-* [Directive_Parameter]
-* [Directive_Mapping]
-* [Directive_Condition]
-* [Directive_Resource]
-* [Directive_Output]
-* [Directive_Property]
-* [Directive_Tag]
+* [Directive: Template](Directive_Template)
+* [Directive: Parameter](Directive_Parameter)
+* [Directive: Mapping](Directive_Mapping)
+* [Directive: Condition](Directive_Condition)
+* [Directive: Resource](Directive_Resource)
+* [Directive: Output](Directive_Output)
+* [Directive: Property](Directive_Property)
+* [Directive: Tag](Directive_Tag)
