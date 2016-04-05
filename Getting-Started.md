@@ -64,11 +64,11 @@ The Template Script file `Sample1.ps1`:
 
 1.  The script imports the AwsCfn module with `ipmo AwsCfn` -- the cmdlet **ipmo** is just an alias for `Import-Module`, the same cmdlet we ran above to load the module definitions and cmdlets into our session.  This is needed for the template to resolve module references.
 1. The `Template` directive is given with two (2) parameters:
-  ** `-Description` - you can provide an optional description for the template that will be persisted with the Stack.
-  ** `-JSON` - by default when you define a Template it returns a structured object with lots of details including the template body.  By giving it the `JSON` flag it will convert this structured object into a JSON representation of the CFN template.
-  ** There are other optional parameters you can pass to a Template directive, including:
-    *** `-Version` - by default the template version string `2010-09-09` is emitted but can override this
-    *** `-Metadata` - you can provide an optional dictionary object to attach arbitrary meta data to the stack, including nested arrays and dictionaries.
-    *** `-Compress` - augments the `-JSON` output flag to compress the resulting JSON output, stripping out insignificant whitespace
+  * `-Description` - you can provide an optional description for the template that will be persisted with the Stack.
+  * `-JSON` - by default when you define a Template it returns a structured object with lots of details including the template body.  By giving it the `JSON` flag it will convert this structured object into a JSON representation of the CFN template.
+  * There are other optional parameters you can pass to a Template directive, including:
+    * `-Version` - by default the template version string `2010-09-09` is emitted but can override this
+    * `-Metadata` - you can provide an optional dictionary object to attach arbitrary meta data to the stack, including nested arrays and dictionaries.
+    * `-Compress` - augments the `-JSON` output flag to compress the resulting JSON output, stripping out insignificant whitespace
 
 Template -Description "My first CFN template" -JSON {
