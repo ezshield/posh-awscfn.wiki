@@ -20,10 +20,10 @@ All of the cmdlets have two forms, the *normative* form which conforms with the 
 
 Here is a sample of these cmdlets in action forming a CFN template.
 
-```PowerShell
+```powershell
 ipmo AwsCfn
 
-Template -Descriptioin "Sample CloudFormation Template" {
+Template -Description "Sample CloudFormation Template" {
 
   Parameter DBName String -Default "MyDatabase" `
     -MinLength 1 -MaxLength 64 -AllowedPattern "[a-zA-Z][a-zA-Z0-9]*" `
