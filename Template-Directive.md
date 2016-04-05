@@ -5,3 +5,6 @@ Parameters that you can pass to `Template` directive:
 * `-Metadata` - you can provide an optional dictionary object to attach arbitrary meta data to the stack, including nested arrays and dictionaries.
 * `-JSON` - transforms the returned Template obeject to CloudFormation JSON
 * `-Compress` - augments the `-JSON` output flag to compress the resulting JSON output, stripping out insignificant whitespace
+
+
+For more complete details see [Directive_Template](Directive_Template).
