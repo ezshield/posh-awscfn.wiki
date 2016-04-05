@@ -61,6 +61,7 @@ Shortly after running this cmdlet, you should be able to see in the AWS console 
 Let's dissect the details here...
 
 The Template Script file `Sample1.ps1`:
+
 1.  The script imports the AwsCfn module with `ipmo AwsCfn` -- the cmdlet **ipmo** is just an alias for `Import-Module`, the same cmdlet we ran above to load the module definitions and cmdlets into our session.  This is needed for the template to resolve module references.
 1. The `Template` directive is given with two (2) parameters:
   ** `-Description` - you can provide an optional description for the template that will be persisted with the Stack.
