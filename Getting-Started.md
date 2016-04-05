@@ -102,5 +102,4 @@ If you ran this Stack update after successfully creating it with the earlier tem
 
 The Typed Resource directives give you more guidance when specifying properties for resources thanks to the built-in IntelliSense of the ISE editor.  For example, by typing a `-` after a directive you trigger the drop-down for showing you the possible parameters that may be specified, and with type details for each one:
 
-
-
+![IntelliSense example](images/IntelliSense.PNG)
