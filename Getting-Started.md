@@ -68,7 +68,7 @@ The Template Script file `Sample1.ps1`:
 1. The `Template` directive is given with two (2) parameters:
   * `-Description` - you can provide an optional description for the template that will be persisted with the Stack.
   * `-JSON` - by default when you define a Template it returns a structured object with lots of details including the template body.  By giving it the `JSON` flag it will convert this structured object into a JSON representation of the CFN template.
-  * There are other optional parameters you can pass to a [Template directive](../Template-Directive):
+  * There are other optional parameters you can pass to a [Template directive](Template-Directive):
 1. The `Resource` directive is used to add a resource definition to the template:
   * The first parameter `"iamUser"` is a logical name given to the resource that should be unique within the template.
   * The second parameter is one of the predefined [resource types](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) supported by CloudFormation.
